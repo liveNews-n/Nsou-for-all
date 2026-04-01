@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Preference</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: #eef2f7;
+}
+
+.container {
+  margin-top: 20vh;
+}
+
+h2 {
+  margin-bottom: 30px;
+}
+
+button {
+  display: block;
+  margin: 10px auto;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #4a90e2;
+  color: white;
+  width: 220px;
+}
+
+/* hidden initially */
+.hidden {
+  display: none;
+}
+
+/* evasive behavior */
+.evasive {
+  position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>
+    NSOU WANTS TO KNOW YOUR PREFERENCE VENUE FOR CC-6 EXAM,<br>
+    Mr SAGAR B
+  </h2>
+
+  <button id="btn1" class="hidden evasive">1) COOCHBEHAR</button>
+  <button id="btn2" class="hidden evasive">2) SILIGURI</button>
+  <button id="btn3" class="hidden evasive">3) KOLKATA</button>
+  <button id="btn4" class="hidden">4) Bihar</button>
+</div>
+
+<script>
+const buttons = [
+  document.getElementById("btn1"),
+  document.getElementById("btn2"),
+  document.getElementById("btn3"),
+  document.getElementById("btn4")
+];
+
+// show buttons one by one
+buttons.forEach((btn, index) => {
+  setTimeout(() => {
+    btn.classList.remove("hidden");
+  }, index * 800);
+});
+
+// evasive movement
+function move(btn) {
+  const maxX = window.innerWidth - btn.offsetWidth;
+  const maxY = window.innerHeight - btn.offsetHeight;
+
+  btn.style.left = Math.random() * maxX + "px";
+  btn.style.top = Math.random() * maxY + "px";
+}
+
+// apply evasive behavior to 1,2,3
+for (let i = 0; i < 3; i++) {
+  buttons[i].addEventListener("mouseover", () => move(buttons[i]));
+  buttons[i].addEventListener("touchstart", () => move(buttons[i]));
+}
+
+// Bihar works normally
+document.getElementById("btn4").onclick = () => {
+  document.body.innerHTML = `
+    <h1 style="margin-top:30vh;">
+      ✅ Preference Selected: Bihar
+    </h1>
+  `;
+};
+</script>
+
+</body>
+</html>
